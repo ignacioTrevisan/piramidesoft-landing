@@ -16,8 +16,9 @@ if (typeof window !== "undefined") {
 const MobileNavbarElements = () => {
   const elementos = [
     { titulo: "Inicio", url: "/" },
-    { titulo: "Blogs", url: "/blogs" },
+    { titulo: "Soluciones", url: "/soluciones" },
     { titulo: "Productos", url: "/productos" },
+    { titulo: "Blogs", url: "/blogs" },
   ];
 
   return (
