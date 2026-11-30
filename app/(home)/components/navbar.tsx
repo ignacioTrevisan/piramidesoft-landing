@@ -161,9 +161,12 @@ export const Navbar = () => {
       ref={navbarRef}
       className="w-full fixed top-0 py-3 px-4 md:px-6 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-950/80 border-b border-gray-100 dark:border-gray-800 transition-colors"
     >
-      <div className="w-full flex items-center justify-between gap-3">
+      {/* Grid de 3 columnas iguales (1fr | 1fr | 1fr): el pill del centro
+          queda geometricamente centrado en el viewport sin tapar los
+          extremos, porque cada columna respeta su propio ancho. */}
+      <div className="w-full grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         {/* Logo - Izquierda */}
-        <div className="flex-shrink-0">
+        <div className="justify-self-start">
           <Link href="/">
             <div ref={logoRef} className="cursor-pointer relative group">
               <Image
@@ -178,8 +181,8 @@ export const Navbar = () => {
           </Link>
         </div>
 
-        {/* Navbar Elements - Centro en flujo normal, nunca tapa los extremos */}
-        <div className="hidden md:flex flex-1 justify-center min-w-0">
+        {/* Navbar Elements - Centro (columna auto, centrada por el grid) */}
+        <div className="hidden md:flex justify-center">
           <div
             ref={navElementsRef}
             className="bg-[#2563eb] px-2 py-1 rounded-full"
@@ -187,9 +190,11 @@ export const Navbar = () => {
             <Navbar_elements />
           </div>
         </div>
+        {/* Placeholder mobile para mantener 3 columnas */}
+        <div className="md:hidden" />
 
         {/* Session Button + Theme Toggle - Derecha */}
-        <div className="flex-shrink-0 flex items-center gap-2">
+        <div className="justify-self-end flex items-center gap-2">
           <ThemeToggle className="hidden md:flex" />
           <div className="hidden md:block">
             <div ref={buttonRef}>
