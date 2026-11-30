@@ -49,15 +49,27 @@ export default async function SolucionRubroPage({ params }: Props) {
   const rubro = getRubroBySlug(slug);
   if (!rubro) notFound();
 
-  // Buscar productos cuya descripcion o titulo contenga alguna keyword del rubro
+  // Buscar productos asociados al rubro.
+  // Primero por el campo rubros[] (si fue configurado desde el admin).
+  // Como fallback (productos legacy sin rubros cargados), hacemos match
+  // por keywords en titulo/descripcion/tipo.
   const resp = await getProducts();
   const productos =
     resp.ok && resp.data
       ? resp.data
           .filter((p) => p.visible)
           .filter((p) => {
-            const haystack = `${p.titulo} ${p.descripcion} ${p.tipo.titulo}`.toLowerCase();
-            return rubro.keywords.some((kw) => haystack.includes(kw.toLowerCase()));
+            // Si el producto tiene rubros marcados, respetamos esa seleccion
+            const productRubros = (p as { rubros?: string[] }).rubros ?? [];
+            if (productRubros.length > 0) {
+              return productRubros.includes(rubro.slug);
+            }
+            // Fallback: productos legacy sin rubros -> match por keywords
+            const haystack =
+              `${p.titulo} ${p.descripcion} ${p.tipo.titulo}`.toLowerCase();
+            return rubro.keywords.some((kw) =>
+              haystack.includes(kw.toLowerCase())
+            );
           })
           .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
       : [];

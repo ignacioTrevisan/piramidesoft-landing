@@ -30,6 +30,7 @@ model Product {
   tipo        Tipo        @relation(fields: [tipoId], references: [id])
   visible     Boolean     @default(true)
   orden       Int         @default(0) // Campo agregado para el orden
+  rubros      String[]    @default([]) // Slugs de rubros a los que aplica (kioscos, restaurantes, etc.)
   consultas   Consultas[] // Relación con consultas
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt

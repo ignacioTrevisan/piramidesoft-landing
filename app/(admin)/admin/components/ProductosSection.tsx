@@ -12,6 +12,7 @@ import { MediaUploader } from "./MediaUploader";
 import { AddHistorial } from "@/app/action/historial/addHistorial";
 import { useToast } from "@/app/components/ToastProvider";
 import { useAdmin } from "../context/AdminContext";
+import { RUBROS } from "@/app/(home)/soluciones/rubros";
 
 interface ProductModalProps {
   isOpen: boolean;
@@ -40,6 +41,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
     url_full: "",
     visible: true,
     tipoId: "",
+    rubros: [] as string[],
     modulos: [{ titulo: "", subtitulos: [""] }],
   });
 
@@ -58,6 +60,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
         url_full: product.url_full || "",
         visible: product.visible,
         tipoId: product.tipoId,
+        rubros: product.rubros ?? [],
         modulos: product.modulos,
       });
     } else {
@@ -72,6 +75,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
         url_full: "",
         visible: true,
         tipoId: "",
+        rubros: [],
         modulos: [{ titulo: "", subtitulos: [""] }],
       });
     }
@@ -307,6 +311,53 @@ const ProductModal: React.FC<ProductModalProps> = ({
                   </option>
                 ))}
               </select>
+            </div>
+          </div>
+
+          {/* Rubros - checkbox multiselect. El producto aparece en las
+              landings /soluciones/[rubro] de los rubros seleccionados. */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Soluciones por rubro donde mostrar este producto
+            </label>
+            <p className="text-xs text-gray-500 mb-3">
+              Marca en qué páginas de /soluciones/[rubro] aparece este
+              producto. Si no marcas ninguna, no aparece en landings de rubro.
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              {RUBROS.map((rubro) => {
+                const checked = formData.rubros.includes(rubro.slug);
+                return (
+                  <label
+                    key={rubro.slug}
+                    className={`flex items-center gap-2 p-3 border rounded-lg cursor-pointer transition-colors ${
+                      checked
+                        ? "border-blue-500 bg-blue-50"
+                        : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          rubros: e.target.checked
+                            ? [...prev.rubros, rubro.slug]
+                            : prev.rubros.filter((r) => r !== rubro.slug),
+                        }))
+                      }
+                      className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                    />
+                    <span className="text-lg" aria-hidden="true">
+                      {rubro.icono}
+                    </span>
+                    <span className="text-sm font-medium text-gray-700">
+                      {rubro.nombreCorto}
+                    </span>
+                  </label>
+                );
+              })}
             </div>
           </div>
 
