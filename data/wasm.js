@@ -133,6 +133,7 @@ exports.Prisma.ProductScalarFieldEnum = {
   tipoId: 'tipoId',
   visible: 'visible',
   orden: 'orden',
+  rubros: 'rubros',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

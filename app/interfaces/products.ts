@@ -9,6 +9,8 @@ export interface Products {
   url_demo: string | null;
   url_full: string | null;
   visible: boolean;
+  orden?: number;
+  rubros?: string[];
   tipoId: string;
   tipo: Tipo;
   modulos: Modulos[];
@@ -37,6 +39,7 @@ export interface FormToCreateProducts {
   url_demo: string | null;
   url_full: string | null;
   visible: boolean;
+  rubros?: string[];
   tipoId: string;
   modulos: NewModulos[];
 }

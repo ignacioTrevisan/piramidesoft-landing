@@ -72,11 +72,6 @@ export const RUBROS: Rubro[] = [
           "Emitís factura B o C con un click, sin pasar a otro programa. El sistema conversa directo con ARCA via webservice.",
       },
       {
-        titulo: "Múltiples cajas y usuarios",
-        descripcion:
-          "Dos cajas simultáneas, un turno de la mañana y otro de la tarde, control de quién vendió qué. Cada empleado con su clave.",
-      },
-      {
         titulo: "Consulta de precios por QR para clientes",
         descripcion:
           "Con Scanner PiramideSoft, tus clientes pueden escanear códigos desde su celular y ver el precio sin pasar por caja.",

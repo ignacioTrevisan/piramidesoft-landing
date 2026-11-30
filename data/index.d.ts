@@ -2280,6 +2280,7 @@ export namespace Prisma {
     tipoId: number
     visible: number
     orden: number
+    rubros: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -2343,6 +2344,7 @@ export namespace Prisma {
     tipoId?: true
     visible?: true
     orden?: true
+    rubros?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -2447,6 +2449,7 @@ export namespace Prisma {
     tipoId: string
     visible: boolean
     orden: number
+    rubros: string[]
     createdAt: Date
     updatedAt: Date
     _count: ProductCountAggregateOutputType | null
@@ -2483,6 +2486,7 @@ export namespace Prisma {
     tipoId?: boolean
     visible?: boolean
     orden?: boolean
+    rubros?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     modulos?: boolean | Product$modulosArgs<ExtArgs>
@@ -2504,6 +2508,7 @@ export namespace Prisma {
     tipoId?: boolean
     visible?: boolean
     orden?: boolean
+    rubros?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tipo?: boolean | TipoDefaultArgs<ExtArgs>
@@ -2522,6 +2527,7 @@ export namespace Prisma {
     tipoId?: boolean
     visible?: boolean
     orden?: boolean
+    rubros?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tipo?: boolean | TipoDefaultArgs<ExtArgs>
@@ -2540,11 +2546,12 @@ export namespace Prisma {
     tipoId?: boolean
     visible?: boolean
     orden?: boolean
+    rubros?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titulo" | "descripcion" | "precioAntes" | "precioAhora" | "imagenes" | "video" | "url_demo" | "url_full" | "tipoId" | "visible" | "orden" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titulo" | "descripcion" | "precioAntes" | "precioAhora" | "imagenes" | "video" | "url_demo" | "url_full" | "tipoId" | "visible" | "orden" | "rubros" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     modulos?: boolean | Product$modulosArgs<ExtArgs>
     tipo?: boolean | TipoDefaultArgs<ExtArgs>
@@ -2578,6 +2585,7 @@ export namespace Prisma {
       tipoId: string
       visible: boolean
       orden: number
+      rubros: string[]
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["product"]>
@@ -3018,6 +3026,7 @@ export namespace Prisma {
     readonly tipoId: FieldRef<"Product", 'String'>
     readonly visible: FieldRef<"Product", 'Boolean'>
     readonly orden: FieldRef<"Product", 'Int'>
+    readonly rubros: FieldRef<"Product", 'String[]'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
     readonly updatedAt: FieldRef<"Product", 'DateTime'>
   }
@@ -16363,6 +16372,7 @@ export namespace Prisma {
     tipoId: 'tipoId',
     visible: 'visible',
     orden: 'orden',
+    rubros: 'rubros',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -16650,6 +16660,7 @@ export namespace Prisma {
     tipoId?: StringFilter<"Product"> | string
     visible?: BoolFilter<"Product"> | boolean
     orden?: IntFilter<"Product"> | number
+    rubros?: StringNullableListFilter<"Product">
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
     modulos?: ModuloListRelationFilter
@@ -16670,6 +16681,7 @@ export namespace Prisma {
     tipoId?: SortOrder
     visible?: SortOrder
     orden?: SortOrder
+    rubros?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     modulos?: ModuloOrderByRelationAggregateInput
@@ -16693,6 +16705,7 @@ export namespace Prisma {
     tipoId?: StringFilter<"Product"> | string
     visible?: BoolFilter<"Product"> | boolean
     orden?: IntFilter<"Product"> | number
+    rubros?: StringNullableListFilter<"Product">
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
     modulos?: ModuloListRelationFilter
@@ -16713,6 +16726,7 @@ export namespace Prisma {
     tipoId?: SortOrder
     visible?: SortOrder
     orden?: SortOrder
+    rubros?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProductCountOrderByAggregateInput
@@ -16738,6 +16752,7 @@ export namespace Prisma {
     tipoId?: StringWithAggregatesFilter<"Product"> | string
     visible?: BoolWithAggregatesFilter<"Product"> | boolean
     orden?: IntWithAggregatesFilter<"Product"> | number
+    rubros?: StringNullableListFilter<"Product">
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
   }
@@ -17415,6 +17430,7 @@ export namespace Prisma {
     url_full?: string | null
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     modulos?: ModuloCreateNestedManyWithoutProductInput
@@ -17435,6 +17451,7 @@ export namespace Prisma {
     tipoId: string
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     modulos?: ModuloUncheckedCreateNestedManyWithoutProductInput
@@ -17453,6 +17470,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ModuloUpdateManyWithoutProductNestedInput
@@ -17473,6 +17491,7 @@ export namespace Prisma {
     tipoId?: StringFieldUpdateOperationsInput | string
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ModuloUncheckedUpdateManyWithoutProductNestedInput
@@ -17492,6 +17511,7 @@ export namespace Prisma {
     tipoId: string
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17508,6 +17528,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17525,6 +17546,7 @@ export namespace Prisma {
     tipoId?: StringFieldUpdateOperationsInput | string
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18322,6 +18344,7 @@ export namespace Prisma {
     tipoId?: SortOrder
     visible?: SortOrder
     orden?: SortOrder
+    rubros?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18920,6 +18943,10 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type ProductCreaterubrosInput = {
+    set: string[]
+  }
+
   export type ModuloCreateNestedManyWithoutProductInput = {
     create?: XOR<ModuloCreateWithoutProductInput, ModuloUncheckedCreateWithoutProductInput> | ModuloCreateWithoutProductInput[] | ModuloUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ModuloCreateOrConnectWithoutProductInput | ModuloCreateOrConnectWithoutProductInput[]
@@ -18993,6 +19020,11 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type ProductUpdaterubrosInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -20013,6 +20045,7 @@ export namespace Prisma {
     url_full?: string | null
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     tipo: TipoCreateNestedOneWithoutProductosInput
@@ -20032,6 +20065,7 @@ export namespace Prisma {
     tipoId: string
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     consultas?: ConsultasUncheckedCreateNestedManyWithoutProductInput
@@ -20065,6 +20099,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tipo?: TipoUpdateOneRequiredWithoutProductosNestedInput
@@ -20084,6 +20119,7 @@ export namespace Prisma {
     tipoId?: StringFieldUpdateOperationsInput | string
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     consultas?: ConsultasUncheckedUpdateManyWithoutProductNestedInput
@@ -20101,6 +20137,7 @@ export namespace Prisma {
     url_full?: string | null
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     modulos?: ModuloCreateNestedManyWithoutProductInput
@@ -20119,6 +20156,7 @@ export namespace Prisma {
     url_full?: string | null
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     modulos?: ModuloUncheckedCreateNestedManyWithoutProductInput
@@ -20167,6 +20205,7 @@ export namespace Prisma {
     tipoId?: StringFilter<"Product"> | string
     visible?: BoolFilter<"Product"> | boolean
     orden?: IntFilter<"Product"> | number
+    rubros?: StringNullableListFilter<"Product">
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
   }
@@ -20467,6 +20506,7 @@ export namespace Prisma {
     url_full?: string | null
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     modulos?: ModuloCreateNestedManyWithoutProductInput
@@ -20486,6 +20526,7 @@ export namespace Prisma {
     tipoId: string
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     modulos?: ModuloUncheckedCreateNestedManyWithoutProductInput
@@ -20538,6 +20579,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ModuloUpdateManyWithoutProductNestedInput
@@ -20557,6 +20599,7 @@ export namespace Prisma {
     tipoId?: StringFieldUpdateOperationsInput | string
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ModuloUncheckedUpdateManyWithoutProductNestedInput
@@ -21144,6 +21187,7 @@ export namespace Prisma {
     url_full?: string | null
     visible?: boolean
     orden?: number
+    rubros?: ProductCreaterubrosInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21160,6 +21204,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ModuloUpdateManyWithoutProductNestedInput
@@ -21178,6 +21223,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ModuloUncheckedUpdateManyWithoutProductNestedInput
@@ -21196,6 +21242,7 @@ export namespace Prisma {
     url_full?: NullableStringFieldUpdateOperationsInput | string | null
     visible?: BoolFieldUpdateOperationsInput | boolean
     orden?: IntFieldUpdateOperationsInput | number
+    rubros?: ProductUpdaterubrosInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

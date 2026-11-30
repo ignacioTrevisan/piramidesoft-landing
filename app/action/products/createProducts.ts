@@ -21,6 +21,7 @@ export async function createProduct(
         url_demo: data.url_demo || null,
         url_full: data.url_full || null,
         visible: data.visible,
+        rubros: data.rubros ?? [],
         tipoId: data.tipoId,
         modulos: {
           create: data.modulos.map((modulo) => ({
