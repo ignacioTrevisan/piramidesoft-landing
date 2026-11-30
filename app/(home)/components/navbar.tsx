@@ -161,7 +161,7 @@ export const Navbar = () => {
       ref={navbarRef}
       className="w-full fixed top-0 py-3 px-4 md:px-6 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-950/80 border-b border-gray-100 dark:border-gray-800 transition-colors"
     >
-      <div className="w-full flex items-center">
+      <div className="w-full flex items-center justify-between gap-3">
         {/* Logo - Izquierda */}
         <div className="flex-shrink-0">
           <Link href="/">
@@ -178,8 +178,8 @@ export const Navbar = () => {
           </Link>
         </div>
 
-        {/* Navbar Elements - Centro absoluto */}
-        <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2">
+        {/* Navbar Elements - Centro en flujo normal, nunca tapa los extremos */}
+        <div className="hidden md:flex flex-1 justify-center min-w-0">
           <div
             ref={navElementsRef}
             className="bg-[#2563eb] px-2 py-1 rounded-full"
@@ -189,7 +189,7 @@ export const Navbar = () => {
         </div>
 
         {/* Session Button + Theme Toggle - Derecha */}
-        <div className="ml-auto flex-shrink-0 flex items-center gap-2">
+        <div className="flex-shrink-0 flex items-center gap-2">
           <ThemeToggle className="hidden md:flex" />
           <div className="hidden md:block">
             <div ref={buttonRef}>
