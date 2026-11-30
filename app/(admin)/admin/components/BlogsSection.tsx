@@ -129,18 +129,23 @@ const BlogModal: React.FC<BlogModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Contenido
+              Contenido (soporta Markdown)
             </label>
             <textarea
               value={formData.contenido}
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, contenido: e.target.value }))
               }
-              rows={12}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+              rows={16}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono text-sm"
               required
-              placeholder="Escribe el contenido completo del blog post..."
+              placeholder={`# Titulo grande (h1)\n## Subtitulo (h2)\n### Sub-sub (h3)\n\nParrafo normal con **negrita** y *italica*.\n\n- Item de lista\n- Otro item\n\n[Link a algo](https://ejemplo.com)\n\n> Cita destacada`}
             />
+            <p className="text-xs text-gray-500 mt-1">
+              Podés usar <strong># ## ###</strong> para títulos,{" "}
+              <strong>**negrita**</strong>, <strong>*italica*</strong>,{" "}
+              <strong>- listas</strong>, <strong>[texto](url)</strong> para links.
+            </p>
           </div>
 
           <div>

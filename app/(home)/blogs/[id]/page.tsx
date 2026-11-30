@@ -5,6 +5,7 @@ import Link from "next/link";
 import ShareButton from "./ShareButton";
 import { LikeButton } from "./LikeButton";
 import { Comments } from "./Comments";
+import { BlogContent } from "./BlogContent";
 
 interface BlogPageProps {
   params: Promise<{
@@ -77,15 +78,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
         />
       </div>
 
-      {/* Content */}
-      <div className="prose prose-lg max-w-none">
-        <div
-          className="text-gray-700 leading-relaxed"
-          style={{ whiteSpace: "pre-wrap" }}
-        >
-          {blog.contenido}
-        </div>
-      </div>
+      {/* Content - renderiza Markdown (h2/h3/listas/negritas/links/tablas) */}
+      <BlogContent markdown={blog.contenido} />
 
       {/* Footer */}
       <footer className="mt-12 pt-8 border-t border-gray-200">
