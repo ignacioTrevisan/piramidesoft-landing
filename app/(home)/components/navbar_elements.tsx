@@ -13,7 +13,7 @@ interface ElementoNavbar {
 export const Navbar_elements = () => {
   const elementos: ElementoNavbar[] = [
     { titulo: "Inicio", isFocus: true, url: "/" },
-    { titulo: "Soluciones", isFocus: true, url: "/soluciones" },
+    { titulo: "Rubros", isFocus: true, url: "/soluciones" },
     { titulo: "Productos", isFocus: true, url: "/productos" },
     { titulo: "Blogs", isFocus: true, url: "/blogs" },
   ];
