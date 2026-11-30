@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { RUBROS } from "./(home)/soluciones/rubros";
 
 const SITE_URL = "https://piramidesoluciones.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  return [
+  const estaticas: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/`,
       lastModified: now,
@@ -17,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/soluciones`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${SITE_URL}/blogs`,
@@ -31,4 +38,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
   ];
+
+  const rubros: MetadataRoute.Sitemap = RUBROS.map((r) => ({
+    url: `${SITE_URL}/soluciones/${r.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...estaticas, ...rubros];
 }
