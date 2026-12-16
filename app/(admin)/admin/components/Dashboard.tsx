@@ -18,6 +18,12 @@ interface PercentageChanges {
   visitas: number;
 }
 
+interface VisitasMeta {
+  bots: number;
+  raw: number;
+  previousEstimated: boolean;
+}
+
 export const Dashboard = () => {
   const { setActiveSection, triggerCreateProduct, triggerCreateBlog } = useAdmin();
   const [mounted, setMounted] = useState(false);
@@ -36,6 +42,11 @@ export const Dashboard = () => {
       visitas: 0,
     }
   );
+  const [visitasMeta, setVisitasMeta] = useState<VisitasMeta>({
+    bots: 0,
+    raw: 0,
+    previousEstimated: false,
+  });
 
   useEffect(() => {
     setMounted(true);
@@ -92,8 +103,25 @@ export const Dashboard = () => {
               currentMonthData.cantidadDeConsultas?.length || 0;
             const previousConsultas =
               previousMonthData.cantidadDeConsultas?.length || 0;
-            const currentVisitas = currentMonthData.userViews?.length || 0;
-            const previousVisitas = previousMonthData.userViews?.length || 0;
+            // Preferimos humanVisits (ya filtrado por bots en el servidor);
+            // caemos a userViews.length si no viene (compat).
+            const currentVisitas =
+              currentMonthData.humanVisits ??
+              currentMonthData.userViews?.length ??
+              0;
+            const previousVisitas =
+              previousMonthData.humanVisits ??
+              previousMonthData.userViews?.length ??
+              0;
+
+            setVisitasMeta({
+              bots: currentMonthData.botVisits ?? 0,
+              raw:
+                currentMonthData.rawVisits ??
+                currentMonthData.userViews?.length ??
+                0,
+              previousEstimated: previousMonthData.isEstimated ?? false,
+            });
 
             setStats({
               productos: currentProducts.toString(),
@@ -119,13 +147,25 @@ export const Dashboard = () => {
             });
           } else if (statsData.data.length === 1) {
             const currentMonthData = statsData.data[0];
+            const humanCount =
+              currentMonthData.humanVisits ??
+              currentMonthData.userViews?.length ??
+              0;
             setStats({
               productos: currentMonthData.cantidadDeProductos.toString(),
               blogs: currentMonthData.cantidadDeBlogs.toString(),
               consultas: (
                 currentMonthData.cantidadDeConsultas?.length || 0
               ).toString(),
-              visitas: (currentMonthData.userViews?.length || 0).toString(),
+              visitas: humanCount.toString(),
+            });
+            setVisitasMeta({
+              bots: currentMonthData.botVisits ?? 0,
+              raw:
+                currentMonthData.rawVisits ??
+                currentMonthData.userViews?.length ??
+                0,
+              previousEstimated: false,
             });
             setPercentageChanges({
               productos: 0,
@@ -190,6 +230,7 @@ export const Dashboard = () => {
 
   const statsCards = [
     {
+      key: "productos" as const,
       title: "Total Productos",
       value: stats.productos,
       color: "bg-blue-500",
@@ -197,6 +238,7 @@ export const Dashboard = () => {
       icon: "📦",
     },
     {
+      key: "visitas" as const,
       title: "Nuevos visitantes este mes",
       value: stats.visitas,
       color: "bg-green-500",
@@ -204,6 +246,7 @@ export const Dashboard = () => {
       icon: "👥",
     },
     {
+      key: "blogs" as const,
       title: "Total Blogs",
       value: stats.blogs,
       color: "bg-purple-500",
@@ -211,6 +254,7 @@ export const Dashboard = () => {
       icon: "📝",
     },
     {
+      key: "consultas" as const,
       title: "Consultas Pendientes",
       value: stats.consultas,
       color: "bg-orange-500",
@@ -259,6 +303,22 @@ export const Dashboard = () => {
                   >
                     {getPercentageIcon(stat.percentage)}{" "}
                     {formatPercentage(stat.percentage)} vs mes anterior
+                    {stat.key === "visitas" && visitasMeta.previousEstimated && (
+                      <span
+                        className="ml-1 text-gray-400"
+                        title="El mes anterior se estima aplicando el mismo ratio de bots detectado este mes, para que la comparación sea justa."
+                      >
+                        (ajustado)
+                      </span>
+                    )}
+                  </p>
+                )}
+                {stat.key === "visitas" && visitasMeta.bots > 0 && (
+                  <p
+                    className="text-[11px] text-gray-400 mt-1"
+                    title={`De ${visitasMeta.raw} visitas totales registradas, ${visitasMeta.bots} fueron detectadas como bots/crawlers y no se cuentan.`}
+                  >
+                    🤖 {visitasMeta.bots} bots filtrados
                   </p>
                 )}
               </div>

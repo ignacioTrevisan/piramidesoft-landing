@@ -138,10 +138,15 @@ model Stats {
 }
 
 model UserView {
-  id        String @id @default(uuid())
+  id        String   @id @default(uuid())
   ip        String
+  userAgent String?
+  isBot     Boolean  @default(false)
+  createdAt DateTime @default(now())
   statsMes  String
-  stats     Stats  @relation(fields: [statsMes], references: [mes])
+  stats     Stats    @relation(fields: [statsMes], references: [mes])
+
+  @@index([statsMes, isBot])
 }
 
 model BlogComment {
