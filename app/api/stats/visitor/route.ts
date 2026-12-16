@@ -8,8 +8,11 @@ export async function POST(request: NextRequest) {
     const real = request.headers.get("x-real-ip");
     const ip = forwarded?.split(",")[0] || real || "unknown";
 
+    // Obtener el User-Agent para detectar bots
+    const userAgent = request.headers.get("user-agent") || undefined;
+
     // Registrar el visitante
-    const result = await registerVisitor(ip);
+    const result = await registerVisitor(ip, userAgent);
 
     return NextResponse.json(result);
   } catch (error) {

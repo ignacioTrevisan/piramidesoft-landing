@@ -12238,18 +12238,27 @@ export namespace Prisma {
   export type UserViewMinAggregateOutputType = {
     id: string | null
     ip: string | null
+    userAgent: string | null
+    isBot: boolean | null
+    createdAt: Date | null
     statsMes: string | null
   }
 
   export type UserViewMaxAggregateOutputType = {
     id: string | null
     ip: string | null
+    userAgent: string | null
+    isBot: boolean | null
+    createdAt: Date | null
     statsMes: string | null
   }
 
   export type UserViewCountAggregateOutputType = {
     id: number
     ip: number
+    userAgent: number
+    isBot: number
+    createdAt: number
     statsMes: number
     _all: number
   }
@@ -12258,18 +12267,27 @@ export namespace Prisma {
   export type UserViewMinAggregateInputType = {
     id?: true
     ip?: true
+    userAgent?: true
+    isBot?: true
+    createdAt?: true
     statsMes?: true
   }
 
   export type UserViewMaxAggregateInputType = {
     id?: true
     ip?: true
+    userAgent?: true
+    isBot?: true
+    createdAt?: true
     statsMes?: true
   }
 
   export type UserViewCountAggregateInputType = {
     id?: true
     ip?: true
+    userAgent?: true
+    isBot?: true
+    createdAt?: true
     statsMes?: true
     _all?: true
   }
@@ -12349,6 +12367,9 @@ export namespace Prisma {
   export type UserViewGroupByOutputType = {
     id: string
     ip: string
+    userAgent: string | null
+    isBot: boolean
+    createdAt: Date
     statsMes: string
     _count: UserViewCountAggregateOutputType | null
     _min: UserViewMinAggregateOutputType | null
@@ -12372,6 +12393,9 @@ export namespace Prisma {
   export type UserViewSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     ip?: boolean
+    userAgent?: boolean
+    isBot?: boolean
+    createdAt?: boolean
     statsMes?: boolean
     stats?: boolean | StatsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userView"]>
@@ -12379,6 +12403,9 @@ export namespace Prisma {
   export type UserViewSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     ip?: boolean
+    userAgent?: boolean
+    isBot?: boolean
+    createdAt?: boolean
     statsMes?: boolean
     stats?: boolean | StatsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userView"]>
@@ -12386,6 +12413,9 @@ export namespace Prisma {
   export type UserViewSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     ip?: boolean
+    userAgent?: boolean
+    isBot?: boolean
+    createdAt?: boolean
     statsMes?: boolean
     stats?: boolean | StatsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userView"]>
@@ -12393,10 +12423,13 @@ export namespace Prisma {
   export type UserViewSelectScalar = {
     id?: boolean
     ip?: boolean
+    userAgent?: boolean
+    isBot?: boolean
+    createdAt?: boolean
     statsMes?: boolean
   }
 
-  export type UserViewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ip" | "statsMes", ExtArgs["result"]["userView"]>
+  export type UserViewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ip" | "userAgent" | "isBot" | "createdAt" | "statsMes", ExtArgs["result"]["userView"]>
   export type UserViewInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     stats?: boolean | StatsDefaultArgs<ExtArgs>
   }
@@ -12415,6 +12448,9 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       ip: string
+      userAgent: string | null
+      isBot: boolean
+      createdAt: Date
       statsMes: string
     }, ExtArgs["result"]["userView"]>
     composites: {}
@@ -12842,6 +12878,9 @@ export namespace Prisma {
   interface UserViewFieldRefs {
     readonly id: FieldRef<"UserView", 'String'>
     readonly ip: FieldRef<"UserView", 'String'>
+    readonly userAgent: FieldRef<"UserView", 'String'>
+    readonly isBot: FieldRef<"UserView", 'Boolean'>
+    readonly createdAt: FieldRef<"UserView", 'DateTime'>
     readonly statsMes: FieldRef<"UserView", 'String'>
   }
     
@@ -16471,6 +16510,9 @@ export namespace Prisma {
   export const UserViewScalarFieldEnum: {
     id: 'id',
     ip: 'ip',
+    userAgent: 'userAgent',
+    isBot: 'isBot',
+    createdAt: 'createdAt',
     statsMes: 'statsMes'
   };
 
@@ -17225,6 +17267,9 @@ export namespace Prisma {
     NOT?: UserViewWhereInput | UserViewWhereInput[]
     id?: StringFilter<"UserView"> | string
     ip?: StringFilter<"UserView"> | string
+    userAgent?: StringNullableFilter<"UserView"> | string | null
+    isBot?: BoolFilter<"UserView"> | boolean
+    createdAt?: DateTimeFilter<"UserView"> | Date | string
     statsMes?: StringFilter<"UserView"> | string
     stats?: XOR<StatsScalarRelationFilter, StatsWhereInput>
   }
@@ -17232,6 +17277,9 @@ export namespace Prisma {
   export type UserViewOrderByWithRelationInput = {
     id?: SortOrder
     ip?: SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    isBot?: SortOrder
+    createdAt?: SortOrder
     statsMes?: SortOrder
     stats?: StatsOrderByWithRelationInput
   }
@@ -17242,6 +17290,9 @@ export namespace Prisma {
     OR?: UserViewWhereInput[]
     NOT?: UserViewWhereInput | UserViewWhereInput[]
     ip?: StringFilter<"UserView"> | string
+    userAgent?: StringNullableFilter<"UserView"> | string | null
+    isBot?: BoolFilter<"UserView"> | boolean
+    createdAt?: DateTimeFilter<"UserView"> | Date | string
     statsMes?: StringFilter<"UserView"> | string
     stats?: XOR<StatsScalarRelationFilter, StatsWhereInput>
   }, "id">
@@ -17249,6 +17300,9 @@ export namespace Prisma {
   export type UserViewOrderByWithAggregationInput = {
     id?: SortOrder
     ip?: SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    isBot?: SortOrder
+    createdAt?: SortOrder
     statsMes?: SortOrder
     _count?: UserViewCountOrderByAggregateInput
     _max?: UserViewMaxOrderByAggregateInput
@@ -17261,6 +17315,9 @@ export namespace Prisma {
     NOT?: UserViewScalarWhereWithAggregatesInput | UserViewScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"UserView"> | string
     ip?: StringWithAggregatesFilter<"UserView"> | string
+    userAgent?: StringNullableWithAggregatesFilter<"UserView"> | string | null
+    isBot?: BoolWithAggregatesFilter<"UserView"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"UserView"> | Date | string
     statsMes?: StringWithAggregatesFilter<"UserView"> | string
   }
 
@@ -18033,41 +18090,62 @@ export namespace Prisma {
   export type UserViewCreateInput = {
     id?: string
     ip: string
+    userAgent?: string | null
+    isBot?: boolean
+    createdAt?: Date | string
     stats: StatsCreateNestedOneWithoutUserViewsInput
   }
 
   export type UserViewUncheckedCreateInput = {
     id?: string
     ip: string
+    userAgent?: string | null
+    isBot?: boolean
+    createdAt?: Date | string
     statsMes: string
   }
 
   export type UserViewUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     stats?: StatsUpdateOneRequiredWithoutUserViewsNestedInput
   }
 
   export type UserViewUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     statsMes?: StringFieldUpdateOperationsInput | string
   }
 
   export type UserViewCreateManyInput = {
     id?: string
     ip: string
+    userAgent?: string | null
+    isBot?: boolean
+    createdAt?: Date | string
     statsMes: string
   }
 
   export type UserViewUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserViewUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     statsMes?: StringFieldUpdateOperationsInput | string
   }
 
@@ -18851,18 +18929,27 @@ export namespace Prisma {
   export type UserViewCountOrderByAggregateInput = {
     id?: SortOrder
     ip?: SortOrder
+    userAgent?: SortOrder
+    isBot?: SortOrder
+    createdAt?: SortOrder
     statsMes?: SortOrder
   }
 
   export type UserViewMaxOrderByAggregateInput = {
     id?: SortOrder
     ip?: SortOrder
+    userAgent?: SortOrder
+    isBot?: SortOrder
+    createdAt?: SortOrder
     statsMes?: SortOrder
   }
 
   export type UserViewMinOrderByAggregateInput = {
     id?: SortOrder
     ip?: SortOrder
+    userAgent?: SortOrder
+    isBot?: SortOrder
+    createdAt?: SortOrder
     statsMes?: SortOrder
   }
 
@@ -20711,11 +20798,17 @@ export namespace Prisma {
   export type UserViewCreateWithoutStatsInput = {
     id?: string
     ip: string
+    userAgent?: string | null
+    isBot?: boolean
+    createdAt?: Date | string
   }
 
   export type UserViewUncheckedCreateWithoutStatsInput = {
     id?: string
     ip: string
+    userAgent?: string | null
+    isBot?: boolean
+    createdAt?: Date | string
   }
 
   export type UserViewCreateOrConnectWithoutStatsInput = {
@@ -20784,6 +20877,9 @@ export namespace Prisma {
     NOT?: UserViewScalarWhereInput | UserViewScalarWhereInput[]
     id?: StringFilter<"UserView"> | string
     ip?: StringFilter<"UserView"> | string
+    userAgent?: StringNullableFilter<"UserView"> | string | null
+    isBot?: BoolFilter<"UserView"> | boolean
+    createdAt?: DateTimeFilter<"UserView"> | Date | string
     statsMes?: StringFilter<"UserView"> | string
   }
 
@@ -21374,6 +21470,9 @@ export namespace Prisma {
   export type UserViewCreateManyStatsInput = {
     id?: string
     ip: string
+    userAgent?: string | null
+    isBot?: boolean
+    createdAt?: Date | string
   }
 
   export type ConsultasCreateManyStatsInput = {
@@ -21391,16 +21490,25 @@ export namespace Prisma {
   export type UserViewUpdateWithoutStatsInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserViewUncheckedUpdateWithoutStatsInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserViewUncheckedUpdateManyWithoutStatsInput = {
     id?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    isBot?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConsultasUpdateWithoutStatsInput = {

@@ -205,6 +205,9 @@ exports.Prisma.StatsScalarFieldEnum = {
 exports.Prisma.UserViewScalarFieldEnum = {
   id: 'id',
   ip: 'ip',
+  userAgent: 'userAgent',
+  isBot: 'isBot',
+  createdAt: 'createdAt',
   statsMes: 'statsMes'
 };
 

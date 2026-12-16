@@ -2,8 +2,12 @@
 import { ApiResponse } from "@/app/interfaces/apiResponse";
 import prisma from "../../lib/prisma";
 import { verifyStats } from "./verifyStats";
+import { isBotUserAgent } from "@/app/lib/botDetection";
 
-export const registerVisitor = async (ip: string): Promise<ApiResponse> => {
+export const registerVisitor = async (
+  ip: string,
+  userAgent?: string
+): Promise<ApiResponse> => {
   try {
     const now = new Date();
     const month = now.getMonth() + 1;
@@ -12,6 +16,8 @@ export const registerVisitor = async (ip: string): Promise<ApiResponse> => {
 
     // Verificar que existe el registro del mes
     await verifyStats(currentMonth);
+
+    const isBot = isBotUserAgent(userAgent);
 
     // Buscar si ya existe un visitante con esa IP en este mes
     const existingVisitor = await prisma.userView.findFirst({
@@ -33,13 +39,17 @@ export const registerVisitor = async (ip: string): Promise<ApiResponse> => {
     await prisma.userView.create({
       data: {
         ip: ip,
+        userAgent: userAgent ?? null,
+        isBot,
         statsMes: currentMonth,
       },
     });
 
     return {
       ok: true,
-      msg: "Visitante registrado correctamente",
+      msg: isBot
+        ? "Visitante registrado (marcado como bot)"
+        : "Visitante registrado correctamente",
     };
   } catch (error) {
     console.log("Error registrando visitante:", error);
