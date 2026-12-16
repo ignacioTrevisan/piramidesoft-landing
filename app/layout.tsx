@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { WhatsAppFloat } from "./components/WhatsAppFloat";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -241,7 +242,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased overflow-x-hidden bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <WhatsAppFloat />
+        </ThemeProvider>
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
