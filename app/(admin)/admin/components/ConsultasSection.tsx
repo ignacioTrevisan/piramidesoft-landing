@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 import {
   getConsultas,
   updateConsultaStatus,
-  updateConsultaOrigen,
   getConsultaStats,
 } from "@/app/action/consultas";
 import {
@@ -14,6 +13,10 @@ import {
   ConsultaStats,
   ORIGEN_LABELS,
 } from "@/app/interfaces/consulta";
+import {
+  getLeadEventStats,
+  LeadEventStats,
+} from "@/app/action/leads/getLeadEventStats";
 
 const ORIGEN_OPTIONS: ConsultaOrigen[] = [
   "FORMULARIO_WEB",
@@ -30,10 +33,9 @@ interface ConsultaModalProps {
   onClose: () => void;
   consulta: Consulta | null;
   onStatusUpdate: (consultaId: string, status: 'PENDIENTE' | 'ATENDIDA') => void;
-  onOrigenUpdate: (consultaId: string, origen: ConsultaOrigen) => void;
 }
 
-const ConsultaModal: React.FC<ConsultaModalProps> = ({ isOpen, onClose, consulta, onStatusUpdate, onOrigenUpdate }) => {
+const ConsultaModal: React.FC<ConsultaModalProps> = ({ isOpen, onClose, consulta, onStatusUpdate }) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -78,15 +80,6 @@ const ConsultaModal: React.FC<ConsultaModalProps> = ({ isOpen, onClose, consulta
       if (response.ok) {
         onStatusUpdate(consulta.id, status);
         onClose();
-      }
-    }
-  };
-
-  const handleOrigenChange = async (origen: ConsultaOrigen) => {
-    if (consulta) {
-      const response = await updateConsultaOrigen({ id: consulta.id, origen });
-      if (response.ok) {
-        onOrigenUpdate(consulta.id, origen);
       }
     }
   };
@@ -193,31 +186,17 @@ const ConsultaModal: React.FC<ConsultaModalProps> = ({ isOpen, onClose, consulta
             </div>
           </div>
 
-          {/* Origen de la consulta */}
-          <div className="bg-indigo-50 p-4 rounded-lg">
-            <h3 className="font-semibold text-indigo-900 mb-3">¿Por dónde nos contactaron?</h3>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <select
-                value={consulta.origen}
-                onChange={(e) => handleOrigenChange(e.target.value as ConsultaOrigen)}
-                className="flex-1 px-3 py-2 border border-indigo-200 rounded-lg bg-white text-gray-800 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-              >
-                {ORIGEN_OPTIONS.map((origen) => (
-                  <option key={origen} value={origen}>
-                    {ORIGEN_LABELS[origen].icon} {ORIGEN_LABELS[origen].label}
-                  </option>
-                ))}
-              </select>
-              {consulta.origenPagina && (
-                <span className="text-xs text-indigo-700 bg-white px-2 py-1 rounded border border-indigo-200">
-                  📄 desde {consulta.origenPagina}
-                </span>
-              )}
+          {/* Origen de la consulta (solo lectura, viene del formulario web) */}
+          {consulta.origenPagina && (
+            <div className="bg-indigo-50 p-3 rounded-lg flex items-center gap-2 text-sm">
+              <span className="text-indigo-700 font-medium">
+                {ORIGEN_LABELS[consulta.origen]?.icon} {ORIGEN_LABELS[consulta.origen]?.label}
+              </span>
+              <span className="text-indigo-600">
+                · 📄 desde <code className="bg-white px-1 rounded">{consulta.origenPagina}</code>
+              </span>
             </div>
-            <p className="text-xs text-indigo-700 mt-2">
-              💡 Si el cliente te escribió primero por WhatsApp, teléfono u otro canal, cambialo acá para trackear qué funciona mejor.
-            </p>
-          </div>
+          )}
 
           {/* Producto consultado */}
           {consulta.product && (
@@ -269,6 +248,7 @@ export const ConsultasSection = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [consultas, setConsultas] = useState<Consulta[]>([]);
   const [stats, setStats] = useState<ConsultaStats>({ total: 0, pendientes: 0, atendidas: 0 });
+  const [leadStats, setLeadStats] = useState<LeadEventStats | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedConsulta, setSelectedConsulta] = useState<Consulta | null>(null);
   const [loading, setLoading] = useState(true);
@@ -284,6 +264,7 @@ export const ConsultasSection = () => {
     }
     loadConsultas();
     loadStats();
+    loadLeadStats();
   }, []);
 
   const loadConsultas = async () => {
@@ -302,20 +283,18 @@ export const ConsultasSection = () => {
     }
   };
 
+  const loadLeadStats = async () => {
+    const response = await getLeadEventStats();
+    if (response.ok && response.data) {
+      setLeadStats(response.data);
+    }
+  };
+
   const handleStatusUpdate = (consultaId: string, status: 'PENDIENTE' | 'ATENDIDA') => {
     setConsultas(prev => prev.map(c =>
       c.id === consultaId ? { ...c, status } : c
     ));
     loadStats(); // Recargar estadísticas
-  };
-
-  const handleOrigenUpdate = (consultaId: string, origen: ConsultaOrigen) => {
-    setConsultas(prev => prev.map(c =>
-      c.id === consultaId ? { ...c, origen } : c
-    ));
-    setSelectedConsulta(prev =>
-      prev && prev.id === consultaId ? { ...prev, origen } : prev
-    );
   };
 
   const openModal = (consulta: Consulta) => {
@@ -382,34 +361,75 @@ export const ConsultasSection = () => {
         </div>
       </div>
 
-      {/* Resumen por origen */}
-      {consultas.length > 0 && (() => {
-        const countsByOrigen = ORIGEN_OPTIONS.reduce((acc, o) => {
-          acc[o] = consultas.filter((c) => c.origen === o).length;
-          return acc;
-        }, {} as Record<ConsultaOrigen, number>);
-        const visibles = ORIGEN_OPTIONS.filter((o) => countsByOrigen[o] > 0);
-        if (visibles.length === 0) return null;
-        return (
-          <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
-            <p className="text-sm font-medium text-gray-700 mb-3">
-              📊 ¿Por dónde nos contactaron?
+      {/* Resumen automatico de clicks de contacto (lead events) + consultas por canal */}
+      {(leadStats && leadStats.totalMes > 0) || consultas.length > 0 ? (
+        <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm space-y-4">
+          <div>
+            <p className="text-sm font-semibold text-gray-700 mb-1">
+              📊 Interacciones del mes
+            </p>
+            <p className="text-xs text-gray-500 mb-3">
+              Clicks automáticos en los botones de contacto del sitio + consultas recibidas.
             </p>
             <div className="flex flex-wrap gap-2">
-              {visibles.map((o) => (
-                <div
-                  key={o}
-                  className={`px-3 py-2 rounded-lg border ${ORIGEN_LABELS[o].color} flex items-center gap-2`}
-                >
-                  <span className="text-lg">{ORIGEN_LABELS[o].icon}</span>
-                  <span className="text-xs font-medium">{ORIGEN_LABELS[o].label}</span>
-                  <span className="text-sm font-bold">{countsByOrigen[o]}</span>
-                </div>
-              ))}
+              {ORIGEN_OPTIONS.map((o) => {
+                const clicks = leadStats?.porOrigen?.[o] || 0;
+                const consultasCount = consultas.filter((c) => c.origen === o).length;
+                if (clicks === 0 && consultasCount === 0) return null;
+                return (
+                  <div
+                    key={o}
+                    className={`px-3 py-2 rounded-lg border ${ORIGEN_LABELS[o].color} flex items-center gap-2`}
+                    title={
+                      clicks > 0
+                        ? `${clicks} click${clicks !== 1 ? "s" : ""} al botón de ${ORIGEN_LABELS[o].label} este mes` +
+                          (consultasCount > 0 ? ` · ${consultasCount} consulta${consultasCount !== 1 ? "s" : ""} recibidas` : "")
+                        : `${consultasCount} consulta${consultasCount !== 1 ? "s" : ""} por ${ORIGEN_LABELS[o].label}`
+                    }
+                  >
+                    <span className="text-lg">{ORIGEN_LABELS[o].icon}</span>
+                    <span className="text-xs font-medium">{ORIGEN_LABELS[o].label}</span>
+                    {clicks > 0 && (
+                      <span className="text-sm font-bold">👆 {clicks}</span>
+                    )}
+                    {consultasCount > 0 && (
+                      <span className="text-sm font-bold text-emerald-700">
+                        ✉️ {consultasCount}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
+            <p className="text-[11px] text-gray-400 mt-2">
+              👆 = clicks al botón (interés) · ✉️ = consultas recibidas (formulario completado)
+            </p>
           </div>
-        );
-      })()}
+
+          {leadStats && leadStats.topPaginas.length > 0 && (
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-xs font-medium text-gray-700 mb-2">
+                🔥 Páginas que más generan clicks de contacto:
+              </p>
+              <ul className="space-y-1">
+                {leadStats.topPaginas.map((p) => (
+                  <li
+                    key={p.pagina}
+                    className="text-xs text-gray-600 flex justify-between gap-2"
+                  >
+                    <code className="bg-gray-100 px-2 py-0.5 rounded truncate flex-1">
+                      {p.pagina}
+                    </code>
+                    <span className="font-bold text-gray-800 whitespace-nowrap">
+                      {p.count} click{p.count !== 1 ? "s" : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ) : null}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-2">
@@ -567,7 +587,6 @@ export const ConsultasSection = () => {
         onClose={() => setIsModalOpen(false)}
         consulta={selectedConsulta}
         onStatusUpdate={handleStatusUpdate}
-        onOrigenUpdate={handleOrigenUpdate}
       />
     </div>
   );

@@ -78,6 +78,11 @@ export type BlogLike = $Result.DefaultSelection<Prisma.$BlogLikePayload>
  * 
  */
 export type Historial = $Result.DefaultSelection<Prisma.$HistorialPayload>
+/**
+ * Model LeadEvent
+ * 
+ */
+export type LeadEvent = $Result.DefaultSelection<Prisma.$LeadEventPayload>
 
 /**
  * Enums
@@ -379,6 +384,16 @@ export class PrismaClient<
     * ```
     */
   get historial(): Prisma.HistorialDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leadEvent`: Exposes CRUD operations for the **LeadEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadEvents
+    * const leadEvents = await prisma.leadEvent.findMany()
+    * ```
+    */
+  get leadEvent(): Prisma.LeadEventDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -831,7 +846,8 @@ export namespace Prisma {
     UserView: 'UserView',
     BlogComment: 'BlogComment',
     BlogLike: 'BlogLike',
-    Historial: 'Historial'
+    Historial: 'Historial',
+    LeadEvent: 'LeadEvent'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -850,7 +866,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "product" | "modulo" | "tipo" | "user" | "categoryClient" | "userCategory" | "consultas" | "blog" | "stats" | "userView" | "blogComment" | "blogLike" | "historial"
+      modelProps: "product" | "modulo" | "tipo" | "user" | "categoryClient" | "userCategory" | "consultas" | "blog" | "stats" | "userView" | "blogComment" | "blogLike" | "historial" | "leadEvent"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1816,6 +1832,80 @@ export namespace Prisma {
           }
         }
       }
+      LeadEvent: {
+        payload: Prisma.$LeadEventPayload<ExtArgs>
+        fields: Prisma.LeadEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>
+          }
+          findMany: {
+            args: Prisma.LeadEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>[]
+          }
+          create: {
+            args: Prisma.LeadEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>
+          }
+          createMany: {
+            args: Prisma.LeadEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>
+          }
+          update: {
+            args: Prisma.LeadEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadEventPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadEvent>
+          }
+          groupBy: {
+            args: Prisma.LeadEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadEventCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadEventCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1913,6 +2003,7 @@ export namespace Prisma {
     blogComment?: BlogCommentOmit
     blogLike?: BlogLikeOmit
     historial?: HistorialOmit
+    leadEvent?: LeadEventOmit
   }
 
   /* Types for Logging */
@@ -16428,6 +16519,1001 @@ export namespace Prisma {
 
 
   /**
+   * Model LeadEvent
+   */
+
+  export type AggregateLeadEvent = {
+    _count: LeadEventCountAggregateOutputType | null
+    _min: LeadEventMinAggregateOutputType | null
+    _max: LeadEventMaxAggregateOutputType | null
+  }
+
+  export type LeadEventMinAggregateOutputType = {
+    id: string | null
+    origen: $Enums.ConsultaOrigen | null
+    pagina: string | null
+    statsMes: string | null
+    createdAt: Date | null
+  }
+
+  export type LeadEventMaxAggregateOutputType = {
+    id: string | null
+    origen: $Enums.ConsultaOrigen | null
+    pagina: string | null
+    statsMes: string | null
+    createdAt: Date | null
+  }
+
+  export type LeadEventCountAggregateOutputType = {
+    id: number
+    origen: number
+    pagina: number
+    statsMes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LeadEventMinAggregateInputType = {
+    id?: true
+    origen?: true
+    pagina?: true
+    statsMes?: true
+    createdAt?: true
+  }
+
+  export type LeadEventMaxAggregateInputType = {
+    id?: true
+    origen?: true
+    pagina?: true
+    statsMes?: true
+    createdAt?: true
+  }
+
+  export type LeadEventCountAggregateInputType = {
+    id?: true
+    origen?: true
+    pagina?: true
+    statsMes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LeadEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadEvent to aggregate.
+     */
+    where?: LeadEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadEvents to fetch.
+     */
+    orderBy?: LeadEventOrderByWithRelationInput | LeadEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeadEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeadEvents
+    **/
+    _count?: true | LeadEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadEventMaxAggregateInputType
+  }
+
+  export type GetLeadEventAggregateType<T extends LeadEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadEvent[P]>
+      : GetScalarType<T[P], AggregateLeadEvent[P]>
+  }
+
+
+
+
+  export type LeadEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadEventWhereInput
+    orderBy?: LeadEventOrderByWithAggregationInput | LeadEventOrderByWithAggregationInput[]
+    by: LeadEventScalarFieldEnum[] | LeadEventScalarFieldEnum
+    having?: LeadEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadEventCountAggregateInputType | true
+    _min?: LeadEventMinAggregateInputType
+    _max?: LeadEventMaxAggregateInputType
+  }
+
+  export type LeadEventGroupByOutputType = {
+    id: string
+    origen: $Enums.ConsultaOrigen
+    pagina: string | null
+    statsMes: string
+    createdAt: Date
+    _count: LeadEventCountAggregateOutputType | null
+    _min: LeadEventMinAggregateOutputType | null
+    _max: LeadEventMaxAggregateOutputType | null
+  }
+
+  type GetLeadEventGroupByPayload<T extends LeadEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadEventGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    origen?: boolean
+    pagina?: boolean
+    statsMes?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadEvent"]>
+
+  export type LeadEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    origen?: boolean
+    pagina?: boolean
+    statsMes?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadEvent"]>
+
+  export type LeadEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    origen?: boolean
+    pagina?: boolean
+    statsMes?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadEvent"]>
+
+  export type LeadEventSelectScalar = {
+    id?: boolean
+    origen?: boolean
+    pagina?: boolean
+    statsMes?: boolean
+    createdAt?: boolean
+  }
+
+  export type LeadEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "origen" | "pagina" | "statsMes" | "createdAt", ExtArgs["result"]["leadEvent"]>
+
+  export type $LeadEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      origen: $Enums.ConsultaOrigen
+      pagina: string | null
+      statsMes: string
+      createdAt: Date
+    }, ExtArgs["result"]["leadEvent"]>
+    composites: {}
+  }
+
+  type LeadEventGetPayload<S extends boolean | null | undefined | LeadEventDefaultArgs> = $Result.GetResult<Prisma.$LeadEventPayload, S>
+
+  type LeadEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadEventCountAggregateInputType | true
+    }
+
+  export interface LeadEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadEvent'], meta: { name: 'LeadEvent' } }
+    /**
+     * Find zero or one LeadEvent that matches the filter.
+     * @param {LeadEventFindUniqueArgs} args - Arguments to find a LeadEvent
+     * @example
+     * // Get one LeadEvent
+     * const leadEvent = await prisma.leadEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadEventFindUniqueArgs>(args: SelectSubset<T, LeadEventFindUniqueArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadEventFindUniqueOrThrowArgs} args - Arguments to find a LeadEvent
+     * @example
+     * // Get one LeadEvent
+     * const leadEvent = await prisma.leadEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadEventFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventFindFirstArgs} args - Arguments to find a LeadEvent
+     * @example
+     * // Get one LeadEvent
+     * const leadEvent = await prisma.leadEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadEventFindFirstArgs>(args?: SelectSubset<T, LeadEventFindFirstArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventFindFirstOrThrowArgs} args - Arguments to find a LeadEvent
+     * @example
+     * // Get one LeadEvent
+     * const leadEvent = await prisma.leadEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadEventFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadEvents
+     * const leadEvents = await prisma.leadEvent.findMany()
+     * 
+     * // Get first 10 LeadEvents
+     * const leadEvents = await prisma.leadEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leadEventWithIdOnly = await prisma.leadEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeadEventFindManyArgs>(args?: SelectSubset<T, LeadEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadEvent.
+     * @param {LeadEventCreateArgs} args - Arguments to create a LeadEvent.
+     * @example
+     * // Create one LeadEvent
+     * const LeadEvent = await prisma.leadEvent.create({
+     *   data: {
+     *     // ... data to create a LeadEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeadEventCreateArgs>(args: SelectSubset<T, LeadEventCreateArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadEvents.
+     * @param {LeadEventCreateManyArgs} args - Arguments to create many LeadEvents.
+     * @example
+     * // Create many LeadEvents
+     * const leadEvent = await prisma.leadEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeadEventCreateManyArgs>(args?: SelectSubset<T, LeadEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadEvents and returns the data saved in the database.
+     * @param {LeadEventCreateManyAndReturnArgs} args - Arguments to create many LeadEvents.
+     * @example
+     * // Create many LeadEvents
+     * const leadEvent = await prisma.leadEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeadEvents and only return the `id`
+     * const leadEventWithIdOnly = await prisma.leadEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeadEventCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadEvent.
+     * @param {LeadEventDeleteArgs} args - Arguments to delete one LeadEvent.
+     * @example
+     * // Delete one LeadEvent
+     * const LeadEvent = await prisma.leadEvent.delete({
+     *   where: {
+     *     // ... filter to delete one LeadEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeadEventDeleteArgs>(args: SelectSubset<T, LeadEventDeleteArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadEvent.
+     * @param {LeadEventUpdateArgs} args - Arguments to update one LeadEvent.
+     * @example
+     * // Update one LeadEvent
+     * const leadEvent = await prisma.leadEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeadEventUpdateArgs>(args: SelectSubset<T, LeadEventUpdateArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadEvents.
+     * @param {LeadEventDeleteManyArgs} args - Arguments to filter LeadEvents to delete.
+     * @example
+     * // Delete a few LeadEvents
+     * const { count } = await prisma.leadEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeadEventDeleteManyArgs>(args?: SelectSubset<T, LeadEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadEvents
+     * const leadEvent = await prisma.leadEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeadEventUpdateManyArgs>(args: SelectSubset<T, LeadEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadEvents and returns the data updated in the database.
+     * @param {LeadEventUpdateManyAndReturnArgs} args - Arguments to update many LeadEvents.
+     * @example
+     * // Update many LeadEvents
+     * const leadEvent = await prisma.leadEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeadEvents and only return the `id`
+     * const leadEventWithIdOnly = await prisma.leadEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeadEventUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadEvent.
+     * @param {LeadEventUpsertArgs} args - Arguments to update or create a LeadEvent.
+     * @example
+     * // Update or create a LeadEvent
+     * const leadEvent = await prisma.leadEvent.upsert({
+     *   create: {
+     *     // ... data to create a LeadEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadEventUpsertArgs>(args: SelectSubset<T, LeadEventUpsertArgs<ExtArgs>>): Prisma__LeadEventClient<$Result.GetResult<Prisma.$LeadEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventCountArgs} args - Arguments to filter LeadEvents to count.
+     * @example
+     * // Count the number of LeadEvents
+     * const count = await prisma.leadEvent.count({
+     *   where: {
+     *     // ... the filter for the LeadEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadEventCountArgs>(
+      args?: Subset<T, LeadEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadEventAggregateArgs>(args: Subset<T, LeadEventAggregateArgs>): Prisma.PrismaPromise<GetLeadEventAggregateType<T>>
+
+    /**
+     * Group by LeadEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeadEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadEventGroupByArgs['orderBy'] }
+        : { orderBy?: LeadEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadEvent model
+   */
+  readonly fields: LeadEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadEvent model
+   */
+  interface LeadEventFieldRefs {
+    readonly id: FieldRef<"LeadEvent", 'String'>
+    readonly origen: FieldRef<"LeadEvent", 'ConsultaOrigen'>
+    readonly pagina: FieldRef<"LeadEvent", 'String'>
+    readonly statsMes: FieldRef<"LeadEvent", 'String'>
+    readonly createdAt: FieldRef<"LeadEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeadEvent findUnique
+   */
+  export type LeadEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadEvent to fetch.
+     */
+    where: LeadEventWhereUniqueInput
+  }
+
+  /**
+   * LeadEvent findUniqueOrThrow
+   */
+  export type LeadEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadEvent to fetch.
+     */
+    where: LeadEventWhereUniqueInput
+  }
+
+  /**
+   * LeadEvent findFirst
+   */
+  export type LeadEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadEvent to fetch.
+     */
+    where?: LeadEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadEvents to fetch.
+     */
+    orderBy?: LeadEventOrderByWithRelationInput | LeadEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadEvents.
+     */
+    cursor?: LeadEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadEvents.
+     */
+    distinct?: LeadEventScalarFieldEnum | LeadEventScalarFieldEnum[]
+  }
+
+  /**
+   * LeadEvent findFirstOrThrow
+   */
+  export type LeadEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadEvent to fetch.
+     */
+    where?: LeadEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadEvents to fetch.
+     */
+    orderBy?: LeadEventOrderByWithRelationInput | LeadEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadEvents.
+     */
+    cursor?: LeadEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadEvents.
+     */
+    distinct?: LeadEventScalarFieldEnum | LeadEventScalarFieldEnum[]
+  }
+
+  /**
+   * LeadEvent findMany
+   */
+  export type LeadEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadEvents to fetch.
+     */
+    where?: LeadEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadEvents to fetch.
+     */
+    orderBy?: LeadEventOrderByWithRelationInput | LeadEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeadEvents.
+     */
+    cursor?: LeadEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadEvents.
+     */
+    skip?: number
+    distinct?: LeadEventScalarFieldEnum | LeadEventScalarFieldEnum[]
+  }
+
+  /**
+   * LeadEvent create
+   */
+  export type LeadEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadEvent.
+     */
+    data: XOR<LeadEventCreateInput, LeadEventUncheckedCreateInput>
+  }
+
+  /**
+   * LeadEvent createMany
+   */
+  export type LeadEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadEvents.
+     */
+    data: LeadEventCreateManyInput | LeadEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadEvent createManyAndReturn
+   */
+  export type LeadEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadEvents.
+     */
+    data: LeadEventCreateManyInput | LeadEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadEvent update
+   */
+  export type LeadEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadEvent.
+     */
+    data: XOR<LeadEventUpdateInput, LeadEventUncheckedUpdateInput>
+    /**
+     * Choose, which LeadEvent to update.
+     */
+    where: LeadEventWhereUniqueInput
+  }
+
+  /**
+   * LeadEvent updateMany
+   */
+  export type LeadEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadEvents.
+     */
+    data: XOR<LeadEventUpdateManyMutationInput, LeadEventUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadEvents to update
+     */
+    where?: LeadEventWhereInput
+    /**
+     * Limit how many LeadEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadEvent updateManyAndReturn
+   */
+  export type LeadEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadEvents.
+     */
+    data: XOR<LeadEventUpdateManyMutationInput, LeadEventUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadEvents to update
+     */
+    where?: LeadEventWhereInput
+    /**
+     * Limit how many LeadEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadEvent upsert
+   */
+  export type LeadEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadEvent to update in case it exists.
+     */
+    where: LeadEventWhereUniqueInput
+    /**
+     * In case the LeadEvent found by the `where` argument doesn't exist, create a new LeadEvent with this data.
+     */
+    create: XOR<LeadEventCreateInput, LeadEventUncheckedCreateInput>
+    /**
+     * In case the LeadEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadEventUpdateInput, LeadEventUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadEvent delete
+   */
+  export type LeadEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+    /**
+     * Filter which LeadEvent to delete.
+     */
+    where: LeadEventWhereUniqueInput
+  }
+
+  /**
+   * LeadEvent deleteMany
+   */
+  export type LeadEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadEvents to delete
+     */
+    where?: LeadEventWhereInput
+    /**
+     * Limit how many LeadEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadEvent without action
+   */
+  export type LeadEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadEvent
+     */
+    select?: LeadEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadEvent
+     */
+    omit?: LeadEventOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -16592,6 +17678,17 @@ export namespace Prisma {
   };
 
   export type HistorialScalarFieldEnum = (typeof HistorialScalarFieldEnum)[keyof typeof HistorialScalarFieldEnum]
+
+
+  export const LeadEventScalarFieldEnum: {
+    id: 'id',
+    origen: 'origen',
+    pagina: 'pagina',
+    statsMes: 'statsMes',
+    createdAt: 'createdAt'
+  };
+
+  export type LeadEventScalarFieldEnum = (typeof LeadEventScalarFieldEnum)[keyof typeof LeadEventScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -17544,6 +18641,58 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Historial"> | Date | string
   }
 
+  export type LeadEventWhereInput = {
+    AND?: LeadEventWhereInput | LeadEventWhereInput[]
+    OR?: LeadEventWhereInput[]
+    NOT?: LeadEventWhereInput | LeadEventWhereInput[]
+    id?: StringFilter<"LeadEvent"> | string
+    origen?: EnumConsultaOrigenFilter<"LeadEvent"> | $Enums.ConsultaOrigen
+    pagina?: StringNullableFilter<"LeadEvent"> | string | null
+    statsMes?: StringFilter<"LeadEvent"> | string
+    createdAt?: DateTimeFilter<"LeadEvent"> | Date | string
+  }
+
+  export type LeadEventOrderByWithRelationInput = {
+    id?: SortOrder
+    origen?: SortOrder
+    pagina?: SortOrderInput | SortOrder
+    statsMes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeadEventWhereInput | LeadEventWhereInput[]
+    OR?: LeadEventWhereInput[]
+    NOT?: LeadEventWhereInput | LeadEventWhereInput[]
+    origen?: EnumConsultaOrigenFilter<"LeadEvent"> | $Enums.ConsultaOrigen
+    pagina?: StringNullableFilter<"LeadEvent"> | string | null
+    statsMes?: StringFilter<"LeadEvent"> | string
+    createdAt?: DateTimeFilter<"LeadEvent"> | Date | string
+  }, "id">
+
+  export type LeadEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    origen?: SortOrder
+    pagina?: SortOrderInput | SortOrder
+    statsMes?: SortOrder
+    createdAt?: SortOrder
+    _count?: LeadEventCountOrderByAggregateInput
+    _max?: LeadEventMaxOrderByAggregateInput
+    _min?: LeadEventMinOrderByAggregateInput
+  }
+
+  export type LeadEventScalarWhereWithAggregatesInput = {
+    AND?: LeadEventScalarWhereWithAggregatesInput | LeadEventScalarWhereWithAggregatesInput[]
+    OR?: LeadEventScalarWhereWithAggregatesInput[]
+    NOT?: LeadEventScalarWhereWithAggregatesInput | LeadEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeadEvent"> | string
+    origen?: EnumConsultaOrigenWithAggregatesFilter<"LeadEvent"> | $Enums.ConsultaOrigen
+    pagina?: StringNullableWithAggregatesFilter<"LeadEvent"> | string | null
+    statsMes?: StringWithAggregatesFilter<"LeadEvent"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"LeadEvent"> | Date | string
+  }
+
   export type ProductCreateInput = {
     id?: string
     titulo: string
@@ -18375,6 +19524,62 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeadEventCreateInput = {
+    id?: string
+    origen: $Enums.ConsultaOrigen
+    pagina?: string | null
+    statsMes: string
+    createdAt?: Date | string
+  }
+
+  export type LeadEventUncheckedCreateInput = {
+    id?: string
+    origen: $Enums.ConsultaOrigen
+    pagina?: string | null
+    statsMes: string
+    createdAt?: Date | string
+  }
+
+  export type LeadEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    pagina?: NullableStringFieldUpdateOperationsInput | string | null
+    statsMes?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    pagina?: NullableStringFieldUpdateOperationsInput | string | null
+    statsMes?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadEventCreateManyInput = {
+    id?: string
+    origen: $Enums.ConsultaOrigen
+    pagina?: string | null
+    statsMes: string
+    createdAt?: Date | string
+  }
+
+  export type LeadEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    pagina?: NullableStringFieldUpdateOperationsInput | string | null
+    statsMes?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    pagina?: NullableStringFieldUpdateOperationsInput | string | null
+    statsMes?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19129,6 +20334,30 @@ export namespace Prisma {
   export type HistorialMinOrderByAggregateInput = {
     id?: SortOrder
     descripcion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    origen?: SortOrder
+    pagina?: SortOrder
+    statsMes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    origen?: SortOrder
+    pagina?: SortOrder
+    statsMes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    origen?: SortOrder
+    pagina?: SortOrder
+    statsMes?: SortOrder
     createdAt?: SortOrder
   }
 

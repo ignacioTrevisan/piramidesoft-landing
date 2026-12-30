@@ -133,6 +133,7 @@ export const WhatsAppFloat = () => {
           aria-label="Contactar por WhatsApp"
           className="wsp-fab flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white shadow-2xl transition-transform hover:scale-110 sm:h-16 sm:w-16"
           onClick={() => {
+            // 1) Evento a GA4 (para que se vea en el reporte de Google)
             if (typeof window !== "undefined" && (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag) {
               (window as unknown as { gtag: (...args: unknown[]) => void }).gtag(
                 "event",
@@ -142,6 +143,25 @@ export const WhatsAppFloat = () => {
                   event_label: pathname,
                 }
               );
+            }
+            // 2) Guardado automatico en nuestra DB (para que se vea en el admin).
+            //    Usamos sendBeacon para que el navegador lo mande incluso si
+            //    inmediatamente despues saltamos a WhatsApp.
+            try {
+              const payload = JSON.stringify({ origen: "WHATSAPP", pagina: pathname });
+              if (navigator.sendBeacon) {
+                const blob = new Blob([payload], { type: "application/json" });
+                navigator.sendBeacon("/api/leads/track", blob);
+              } else {
+                fetch("/api/leads/track", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: payload,
+                  keepalive: true,
+                });
+              }
+            } catch {
+              // best-effort, no interrumpimos la navegacion
             }
           }}
         >

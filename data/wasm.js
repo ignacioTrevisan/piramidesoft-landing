@@ -234,6 +234,14 @@ exports.Prisma.HistorialScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.LeadEventScalarFieldEnum = {
+  id: 'id',
+  origen: 'origen',
+  pagina: 'pagina',
+  statsMes: 'statsMes',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -281,7 +289,8 @@ exports.Prisma.ModelName = {
   UserView: 'UserView',
   BlogComment: 'BlogComment',
   BlogLike: 'BlogLike',
-  Historial: 'Historial'
+  Historial: 'Historial',
+  LeadEvent: 'LeadEvent'
 };
 
 /**

@@ -1,12 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Modal } from "@/app/components/Modal";
 import { ContactForm } from "@/app/components/ContactForm";
 import Link from "next/link";
+import { ConsultaOrigen } from "@/app/interfaces/consulta";
+
+const trackLead = (origen: ConsultaOrigen, pagina: string) => {
+  try {
+    const payload = JSON.stringify({ origen, pagina });
+    if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+      const blob = new Blob([payload], { type: "application/json" });
+      navigator.sendBeacon("/api/leads/track", blob);
+    } else {
+      fetch("/api/leads/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      });
+    }
+  } catch {
+    // best-effort
+  }
+};
 
 export const ContactSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -94,6 +116,7 @@ export const ContactSection = () => {
               </p>
               <Link
                 href="tel:+54 9 3447 45-2943"
+                onClick={() => trackLead("TELEFONO", pathname)}
                 className="text-white hover:text-blue-200 font-medium transition-colors"
               >
                 +54 9 3447 45-2943
@@ -119,6 +142,7 @@ export const ContactSection = () => {
                 href="https://wa.me/5493447452943?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20sus%20servicios"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackLead("WHATSAPP", pathname)}
                 className="text-white hover:text-blue-200 font-medium transition-colors"
               >
                 +54 9 3447 45-2943
@@ -195,6 +219,7 @@ export const ContactSection = () => {
                   href="https://wa.me/5493447452943?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20sus%20servicios"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackLead("WHATSAPP", pathname)}
                   className="w-10 h-10 bg-gray-800 hover:bg-green-600 rounded-lg flex items-center justify-center transition-colors"
                 >
                   <svg
@@ -309,6 +334,7 @@ export const ContactSection = () => {
                   </svg>
                   <Link
                     href="tel:+5493447452943"
+                    onClick={() => trackLead("TELEFONO", pathname)}
                     className="hover:text-white transition-colors"
                   >
                     {" "}
