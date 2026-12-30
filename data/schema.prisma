@@ -187,3 +187,19 @@ model Historial {
   descripcion String
   createdAt   DateTime @default(now())
 }
+
+// Clicks automaticos en canales de contacto (WhatsApp, telefono, email).
+// NO es una consulta formal: es una senal de intencion que generamos
+// cuando el visitante hace click en el boton flotante o en el link de
+// contacto, sin requerir que cargue un formulario.
+model LeadEvent {
+  id        String         @id @default(uuid())
+  origen    ConsultaOrigen
+  pagina    String? // URL / pathname desde donde se disparo
+  statsMes  String // MM/YYYY para agrupar por mes
+  createdAt DateTime       @default(now())
+
+  @@index([statsMes])
+  @@index([origen, statsMes])
+  @@index([createdAt])
+}
