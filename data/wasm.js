@@ -180,6 +180,8 @@ exports.Prisma.ConsultasScalarFieldEnum = {
   numero: 'numero',
   productId: 'productId',
   status: 'status',
+  origen: 'origen',
+  origenPagina: 'origenPagina',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   statsMes: 'statsMes'
@@ -254,6 +256,16 @@ exports.Role = exports.$Enums.Role = {
 exports.ConsultaStatus = exports.$Enums.ConsultaStatus = {
   PENDIENTE: 'PENDIENTE',
   ATENDIDA: 'ATENDIDA'
+};
+
+exports.ConsultaOrigen = exports.$Enums.ConsultaOrigen = {
+  FORMULARIO_WEB: 'FORMULARIO_WEB',
+  WHATSAPP: 'WHATSAPP',
+  TELEFONO: 'TELEFONO',
+  EMAIL: 'EMAIL',
+  PRESENCIAL: 'PRESENCIAL',
+  RECOMENDACION: 'RECOMENDACION',
+  OTRO: 'OTRO'
 };
 
 exports.Prisma.ModelName = {

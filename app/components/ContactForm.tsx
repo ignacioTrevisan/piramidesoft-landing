@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { createConsulta } from "@/app/action/consultas";
 import { CreateConsultaData } from "@/app/interfaces/consulta";
 import { SendMessage } from "../action/wspConnection/sendMessage";
@@ -16,6 +17,7 @@ export const ContactForm = ({
   productTitle,
   onClose,
 }: ContactFormProps) => {
+  const pathname = usePathname();
   const [formData, setFormData] = useState<CreateConsultaData>({
     nombre: "",
     descripcion: "",
@@ -33,7 +35,11 @@ export const ContactForm = ({
     setIsSubmitting(true);
     setError("");
 
-    const response = await createConsulta(formData);
+    const response = await createConsulta({
+      ...formData,
+      origen: "FORMULARIO_WEB",
+      origenPagina: pathname || undefined,
+    });
     if (response.ok) {
       await SendMessage({
         consulta: formData.descripcion,

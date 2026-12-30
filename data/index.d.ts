@@ -98,6 +98,19 @@ export const Role: {
 
 export type Role = (typeof Role)[keyof typeof Role]
 
+
+export const ConsultaOrigen: {
+  FORMULARIO_WEB: 'FORMULARIO_WEB',
+  WHATSAPP: 'WHATSAPP',
+  TELEFONO: 'TELEFONO',
+  EMAIL: 'EMAIL',
+  PRESENCIAL: 'PRESENCIAL',
+  RECOMENDACION: 'RECOMENDACION',
+  OTRO: 'OTRO'
+};
+
+export type ConsultaOrigen = (typeof ConsultaOrigen)[keyof typeof ConsultaOrigen]
+
 }
 
 export type ConsultaStatus = $Enums.ConsultaStatus
@@ -107,6 +120,10 @@ export const ConsultaStatus: typeof $Enums.ConsultaStatus
 export type Role = $Enums.Role
 
 export const Role: typeof $Enums.Role
+
+export type ConsultaOrigen = $Enums.ConsultaOrigen
+
+export const ConsultaOrigen: typeof $Enums.ConsultaOrigen
 
 /**
  * ##  Prisma Client ʲˢ
@@ -8846,6 +8863,8 @@ export namespace Prisma {
     numero: string | null
     productId: string | null
     status: $Enums.ConsultaStatus | null
+    origen: $Enums.ConsultaOrigen | null
+    origenPagina: string | null
     createdAt: Date | null
     updatedAt: Date | null
     statsMes: string | null
@@ -8859,6 +8878,8 @@ export namespace Prisma {
     numero: string | null
     productId: string | null
     status: $Enums.ConsultaStatus | null
+    origen: $Enums.ConsultaOrigen | null
+    origenPagina: string | null
     createdAt: Date | null
     updatedAt: Date | null
     statsMes: string | null
@@ -8872,6 +8893,8 @@ export namespace Prisma {
     numero: number
     productId: number
     status: number
+    origen: number
+    origenPagina: number
     createdAt: number
     updatedAt: number
     statsMes: number
@@ -8887,6 +8910,8 @@ export namespace Prisma {
     numero?: true
     productId?: true
     status?: true
+    origen?: true
+    origenPagina?: true
     createdAt?: true
     updatedAt?: true
     statsMes?: true
@@ -8900,6 +8925,8 @@ export namespace Prisma {
     numero?: true
     productId?: true
     status?: true
+    origen?: true
+    origenPagina?: true
     createdAt?: true
     updatedAt?: true
     statsMes?: true
@@ -8913,6 +8940,8 @@ export namespace Prisma {
     numero?: true
     productId?: true
     status?: true
+    origen?: true
+    origenPagina?: true
     createdAt?: true
     updatedAt?: true
     statsMes?: true
@@ -8999,6 +9028,8 @@ export namespace Prisma {
     numero: string
     productId: string | null
     status: $Enums.ConsultaStatus
+    origen: $Enums.ConsultaOrigen
+    origenPagina: string | null
     createdAt: Date
     updatedAt: Date
     statsMes: string
@@ -9029,6 +9060,8 @@ export namespace Prisma {
     numero?: boolean
     productId?: boolean
     status?: boolean
+    origen?: boolean
+    origenPagina?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     statsMes?: boolean
@@ -9044,6 +9077,8 @@ export namespace Prisma {
     numero?: boolean
     productId?: boolean
     status?: boolean
+    origen?: boolean
+    origenPagina?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     statsMes?: boolean
@@ -9059,6 +9094,8 @@ export namespace Prisma {
     numero?: boolean
     productId?: boolean
     status?: boolean
+    origen?: boolean
+    origenPagina?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     statsMes?: boolean
@@ -9074,12 +9111,14 @@ export namespace Prisma {
     numero?: boolean
     productId?: boolean
     status?: boolean
+    origen?: boolean
+    origenPagina?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     statsMes?: boolean
   }
 
-  export type ConsultasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "descripcion" | "email" | "numero" | "productId" | "status" | "createdAt" | "updatedAt" | "statsMes", ExtArgs["result"]["consultas"]>
+  export type ConsultasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "descripcion" | "email" | "numero" | "productId" | "status" | "origen" | "origenPagina" | "createdAt" | "updatedAt" | "statsMes", ExtArgs["result"]["consultas"]>
   export type ConsultasInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | Consultas$productArgs<ExtArgs>
     stats?: boolean | StatsDefaultArgs<ExtArgs>
@@ -9107,6 +9146,8 @@ export namespace Prisma {
       numero: string
       productId: string | null
       status: $Enums.ConsultaStatus
+      origen: $Enums.ConsultaOrigen
+      origenPagina: string | null
       createdAt: Date
       updatedAt: Date
       statsMes: string
@@ -9542,6 +9583,8 @@ export namespace Prisma {
     readonly numero: FieldRef<"Consultas", 'String'>
     readonly productId: FieldRef<"Consultas", 'String'>
     readonly status: FieldRef<"Consultas", 'ConsultaStatus'>
+    readonly origen: FieldRef<"Consultas", 'ConsultaOrigen'>
+    readonly origenPagina: FieldRef<"Consultas", 'String'>
     readonly createdAt: FieldRef<"Consultas", 'DateTime'>
     readonly updatedAt: FieldRef<"Consultas", 'DateTime'>
     readonly statsMes: FieldRef<"Consultas", 'String'>
@@ -16476,6 +16519,8 @@ export namespace Prisma {
     numero: 'numero',
     productId: 'productId',
     status: 'status',
+    origen: 'origen',
+    origenPagina: 'origenPagina',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     statsMes: 'statsMes'
@@ -16680,6 +16725,20 @@ export namespace Prisma {
    * Reference to a field of type 'ConsultaStatus[]'
    */
   export type ListEnumConsultaStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsultaStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ConsultaOrigen'
+   */
+  export type EnumConsultaOrigenFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsultaOrigen'>
+    
+
+
+  /**
+   * Reference to a field of type 'ConsultaOrigen[]'
+   */
+  export type ListEnumConsultaOrigenFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsultaOrigen[]'>
     
   /**
    * Deep Input Types
@@ -17066,6 +17125,8 @@ export namespace Prisma {
     numero?: StringFilter<"Consultas"> | string
     productId?: StringNullableFilter<"Consultas"> | string | null
     status?: EnumConsultaStatusFilter<"Consultas"> | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFilter<"Consultas"> | $Enums.ConsultaOrigen
+    origenPagina?: StringNullableFilter<"Consultas"> | string | null
     createdAt?: DateTimeFilter<"Consultas"> | Date | string
     updatedAt?: DateTimeFilter<"Consultas"> | Date | string
     statsMes?: StringFilter<"Consultas"> | string
@@ -17081,6 +17142,8 @@ export namespace Prisma {
     numero?: SortOrder
     productId?: SortOrderInput | SortOrder
     status?: SortOrder
+    origen?: SortOrder
+    origenPagina?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     statsMes?: SortOrder
@@ -17099,6 +17162,8 @@ export namespace Prisma {
     numero?: StringFilter<"Consultas"> | string
     productId?: StringNullableFilter<"Consultas"> | string | null
     status?: EnumConsultaStatusFilter<"Consultas"> | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFilter<"Consultas"> | $Enums.ConsultaOrigen
+    origenPagina?: StringNullableFilter<"Consultas"> | string | null
     createdAt?: DateTimeFilter<"Consultas"> | Date | string
     updatedAt?: DateTimeFilter<"Consultas"> | Date | string
     statsMes?: StringFilter<"Consultas"> | string
@@ -17114,6 +17179,8 @@ export namespace Prisma {
     numero?: SortOrder
     productId?: SortOrderInput | SortOrder
     status?: SortOrder
+    origen?: SortOrder
+    origenPagina?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     statsMes?: SortOrder
@@ -17133,6 +17200,8 @@ export namespace Prisma {
     numero?: StringWithAggregatesFilter<"Consultas"> | string
     productId?: StringNullableWithAggregatesFilter<"Consultas"> | string | null
     status?: EnumConsultaStatusWithAggregatesFilter<"Consultas"> | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenWithAggregatesFilter<"Consultas"> | $Enums.ConsultaOrigen
+    origenPagina?: StringNullableWithAggregatesFilter<"Consultas"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Consultas"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Consultas"> | Date | string
     statsMes?: StringWithAggregatesFilter<"Consultas"> | string
@@ -17870,6 +17939,8 @@ export namespace Prisma {
     email: string
     numero: string
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     product?: ProductCreateNestedOneWithoutConsultasInput
@@ -17884,6 +17955,8 @@ export namespace Prisma {
     numero: string
     productId?: string | null
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     statsMes: string
@@ -17896,6 +17969,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     numero?: StringFieldUpdateOperationsInput | string
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     product?: ProductUpdateOneWithoutConsultasNestedInput
@@ -17910,6 +17985,8 @@ export namespace Prisma {
     numero?: StringFieldUpdateOperationsInput | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     statsMes?: StringFieldUpdateOperationsInput | string
@@ -17923,6 +18000,8 @@ export namespace Prisma {
     numero: string
     productId?: string | null
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     statsMes: string
@@ -17935,6 +18014,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     numero?: StringFieldUpdateOperationsInput | string
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17947,6 +18028,8 @@ export namespace Prisma {
     numero?: StringFieldUpdateOperationsInput | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     statsMes?: StringFieldUpdateOperationsInput | string
@@ -18796,6 +18879,13 @@ export namespace Prisma {
     not?: NestedEnumConsultaStatusFilter<$PrismaModel> | $Enums.ConsultaStatus
   }
 
+  export type EnumConsultaOrigenFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsultaOrigen | EnumConsultaOrigenFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsultaOrigenFilter<$PrismaModel> | $Enums.ConsultaOrigen
+  }
+
   export type ProductNullableScalarRelationFilter = {
     is?: ProductWhereInput | null
     isNot?: ProductWhereInput | null
@@ -18814,6 +18904,8 @@ export namespace Prisma {
     numero?: SortOrder
     productId?: SortOrder
     status?: SortOrder
+    origen?: SortOrder
+    origenPagina?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     statsMes?: SortOrder
@@ -18827,6 +18919,8 @@ export namespace Prisma {
     numero?: SortOrder
     productId?: SortOrder
     status?: SortOrder
+    origen?: SortOrder
+    origenPagina?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     statsMes?: SortOrder
@@ -18840,6 +18934,8 @@ export namespace Prisma {
     numero?: SortOrder
     productId?: SortOrder
     status?: SortOrder
+    origen?: SortOrder
+    origenPagina?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     statsMes?: SortOrder
@@ -18853,6 +18949,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumConsultaStatusFilter<$PrismaModel>
     _max?: NestedEnumConsultaStatusFilter<$PrismaModel>
+  }
+
+  export type EnumConsultaOrigenWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsultaOrigen | EnumConsultaOrigenFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsultaOrigenWithAggregatesFilter<$PrismaModel> | $Enums.ConsultaOrigen
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumConsultaOrigenFilter<$PrismaModel>
+    _max?: NestedEnumConsultaOrigenFilter<$PrismaModel>
   }
 
   export type BlogCountOrderByAggregateInput = {
@@ -19461,6 +19567,10 @@ export namespace Prisma {
     set?: $Enums.ConsultaStatus
   }
 
+  export type EnumConsultaOrigenFieldUpdateOperationsInput = {
+    set?: $Enums.ConsultaOrigen
+  }
+
   export type ProductUpdateOneWithoutConsultasNestedInput = {
     create?: XOR<ProductCreateWithoutConsultasInput, ProductUncheckedCreateWithoutConsultasInput>
     connectOrCreate?: ProductCreateOrConnectWithoutConsultasInput
@@ -19960,6 +20070,13 @@ export namespace Prisma {
     not?: NestedEnumConsultaStatusFilter<$PrismaModel> | $Enums.ConsultaStatus
   }
 
+  export type NestedEnumConsultaOrigenFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsultaOrigen | EnumConsultaOrigenFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsultaOrigenFilter<$PrismaModel> | $Enums.ConsultaOrigen
+  }
+
   export type NestedEnumConsultaStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.ConsultaStatus | EnumConsultaStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ConsultaStatus[] | ListEnumConsultaStatusFieldRefInput<$PrismaModel>
@@ -19968,6 +20085,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumConsultaStatusFilter<$PrismaModel>
     _max?: NestedEnumConsultaStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumConsultaOrigenWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsultaOrigen | EnumConsultaOrigenFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsultaOrigen[] | ListEnumConsultaOrigenFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsultaOrigenWithAggregatesFilter<$PrismaModel> | $Enums.ConsultaOrigen
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumConsultaOrigenFilter<$PrismaModel>
+    _max?: NestedEnumConsultaOrigenFilter<$PrismaModel>
   }
 
   export type ModuloCreateWithoutProductInput = {
@@ -20014,6 +20141,8 @@ export namespace Prisma {
     email: string
     numero: string
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     stats: StatsCreateNestedOneWithoutCantidadDeConsultasInput
@@ -20026,6 +20155,8 @@ export namespace Prisma {
     email: string
     numero: string
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     statsMes: string
@@ -20115,6 +20246,8 @@ export namespace Prisma {
     numero?: StringFilter<"Consultas"> | string
     productId?: StringNullableFilter<"Consultas"> | string | null
     status?: EnumConsultaStatusFilter<"Consultas"> | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFilter<"Consultas"> | $Enums.ConsultaOrigen
+    origenPagina?: StringNullableFilter<"Consultas"> | string | null
     createdAt?: DateTimeFilter<"Consultas"> | Date | string
     updatedAt?: DateTimeFilter<"Consultas"> | Date | string
     statsMes?: StringFilter<"Consultas"> | string
@@ -20828,6 +20961,8 @@ export namespace Prisma {
     email: string
     numero: string
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     product?: ProductCreateNestedOneWithoutConsultasInput
@@ -20841,6 +20976,8 @@ export namespace Prisma {
     numero: string
     productId?: string | null
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21212,6 +21349,8 @@ export namespace Prisma {
     email: string
     numero: string
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     statsMes: string
@@ -21242,6 +21381,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     numero?: StringFieldUpdateOperationsInput | string
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     stats?: StatsUpdateOneRequiredWithoutCantidadDeConsultasNestedInput
@@ -21254,6 +21395,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     numero?: StringFieldUpdateOperationsInput | string
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     statsMes?: StringFieldUpdateOperationsInput | string
@@ -21266,6 +21409,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     numero?: StringFieldUpdateOperationsInput | string
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     statsMes?: StringFieldUpdateOperationsInput | string
@@ -21483,6 +21628,8 @@ export namespace Prisma {
     numero: string
     productId?: string | null
     status?: $Enums.ConsultaStatus
+    origen?: $Enums.ConsultaOrigen
+    origenPagina?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21518,6 +21665,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     numero?: StringFieldUpdateOperationsInput | string
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     product?: ProductUpdateOneWithoutConsultasNestedInput
@@ -21531,6 +21680,8 @@ export namespace Prisma {
     numero?: StringFieldUpdateOperationsInput | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21543,6 +21694,8 @@ export namespace Prisma {
     numero?: StringFieldUpdateOperationsInput | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumConsultaStatusFieldUpdateOperationsInput | $Enums.ConsultaStatus
+    origen?: EnumConsultaOrigenFieldUpdateOperationsInput | $Enums.ConsultaOrigen
+    origenPagina?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
