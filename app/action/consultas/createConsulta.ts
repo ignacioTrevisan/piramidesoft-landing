@@ -33,6 +33,8 @@ export async function createConsulta(
         email: data.email,
         numero: data.numero,
         productId: data.productId || null,
+        origen: data.origen ?? "FORMULARIO_WEB",
+        origenPagina: data.origenPagina ?? null,
         statsMes: statsMes,
       },
       include: {
@@ -59,6 +61,8 @@ export async function createConsulta(
         ...consulta,
         productId: consulta.productId === null ? undefined : consulta.productId,
         product: consulta.product === null ? undefined : consulta.product,
+        origen: consulta.origen,
+        origenPagina: consulta.origenPagina,
         createdAt: consulta.createdAt.toISOString(),
         updatedAt: consulta.updatedAt.toISOString(),
       },

@@ -92,22 +92,35 @@ model UserCategory {
   categoryClientId String
 }
 
+enum ConsultaOrigen {
+  FORMULARIO_WEB
+  WHATSAPP
+  TELEFONO
+  EMAIL
+  PRESENCIAL
+  RECOMENDACION
+  OTRO
+}
+
 model Consultas {
-  id          String         @id @default(uuid())
-  nombre      String
-  descripcion String
-  email       String
-  numero      String
-  productId   String? // Opcional, para consultas sobre productos específicos
-  product     Product?       @relation(fields: [productId], references: [id])
-  status      ConsultaStatus @default(PENDIENTE)
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  statsMes    String
-  stats       Stats          @relation(fields: [statsMes], references: [mes])
+  id           String         @id @default(uuid())
+  nombre       String
+  descripcion  String
+  email        String
+  numero       String
+  productId    String? // Opcional, para consultas sobre productos específicos
+  product      Product?       @relation(fields: [productId], references: [id])
+  status       ConsultaStatus @default(PENDIENTE)
+  origen       ConsultaOrigen @default(FORMULARIO_WEB)
+  origenPagina String? // URL/path desde donde se envio la consulta
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  statsMes     String
+  stats        Stats          @relation(fields: [statsMes], references: [mes])
 
   @@index([status])
   @@index([createdAt])
+  @@index([origen])
 }
 
 model Blog {
